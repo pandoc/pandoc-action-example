@@ -1,16 +1,17 @@
 # Using `pandoc` with [GitHub Actions](https://github.com/features/actions)
 
 <!-- badges: start -->
+
 [![Simple Usage](https://github.com/maxheld83/pandoc-example/workflows/Simple%20Usage/badge.svg)](https://github.com/maxheld83/pandoc-example/actions)
 [![Long Usage](https://github.com/maxheld83/pandoc-example/workflows/Long%20Usage/badge.svg)](https://github.com/maxheld83/pandoc-example/actions)
 [![Advanced Usage](https://github.com/maxheld83/pandoc-example/workflows/Advanced%20Usage/badge.svg)](https://github.com/maxheld83/pandoc-example/actions)
+
 <!-- badges: end -->
 
 You can use [pandoc](https://pandoc.org/), the **universal markup converter**, on GitHub Actions to convert documents.
 
 GitHub Actions is an Infrastructure as a Service (IaaS) from GitHub, that allows you to automatically run code on GitHub's servers on every push (or a bunch of other GitHub events).
 For example, you can use GitHub Actions to convert some `file.md` to `file.pdf` (via LaTeX) and upload the results to a web host.
-
 
 ## Using `docker://pandoc` Images Directly
 
@@ -24,7 +25,6 @@ It is a good idea to be explicit about the pandoc version you require, such as `
 This way, any future breaking changes in pandoc will not affect your workflow.
 You can find out whatever the latest released docker image is on [docker hub](https://hub.docker.com/r/pandoc/core/tags).
 You should avoid specifying *no* tag or the `latest` tag -- these will float to the latest image and will expose your workflow to potentially breaking changes.
-
 
 ## Simple Usage
 
@@ -48,7 +48,6 @@ jobs:
         with:
           args: "--help" # gets appended to pandoc command
 ```
-
 
 ## Long Pandoc Calls
 
@@ -75,7 +74,6 @@ jobs:
 ```
 
 You can see it in action [here](https://github.com/pandoc/pandoc-action-example).
-
 
 ## Advanced Usage
 
