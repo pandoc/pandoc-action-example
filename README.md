@@ -42,9 +42,9 @@ on: push
 
 jobs:
   convert_via_pandoc:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
-      - uses: docker://pandoc/core:3.8
+      - uses: docker://pandoc/core:latest
         with:
           args: "--help" # gets appended to pandoc command
 ```
@@ -62,10 +62,10 @@ on: push
 
 jobs:
   convert_via_pandoc:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
       - run: echo "foo" > input.txt  # create an example file
-      - uses: docker://pandoc/core:3.8
+      - uses: docker://pandoc/core:latest
         with:
           args: >-  # allows you to break string into multiple lines
             --standalone
@@ -96,9 +96,9 @@ on: push
 
 jobs:
   convert_via_pandoc:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: create file list
         id: files_list
@@ -109,11 +109,11 @@ jobs:
           # this will also include README.md
           echo "files=$(printf '"%s" ' *.md)" > $GITHUB_OUTPUT
 
-      - uses: docker://pandoc/latex:3.8
+      - uses: docker://pandoc/latex:latest
         with:
           args: --output=output/result.pdf ${{ steps.files_list.outputs.files }}
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: output
           path: output
@@ -130,7 +130,7 @@ Could not find data file templates/eisvogel.latex
 A work around to this is to specify the exact location on the filesystem of the template:
 
 ```
-- uses: docker://pandoc/extra:3.8
+- uses: docker://pandoc/extra:3.14
   with:
     args: >-  # break string of arguments into multiple lines
       README.md --output=output/README.pdf
@@ -140,9 +140,44 @@ A work around to this is to specify the exact location on the filesystem of the 
       -V block-headings
 ```
 
+## Launch Conditions
+
+Like any other GitHub workflow, you can define one, or multiple mutually
+independent launch conditions. The demo files thus include the section
+
+```yaml
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:  # provide the manual trigger
+```
+
+as a template you can adjust to your needs. In addition to this, it
+equally is possible to deploy a time based launch condition, for
+instance
+
+```yaml
+on:
+    schedule:
+    - cron: '0 18 * * 5'
+```
+
+to run each Friday at 18:00 UTC (provided GitHub's resources available).
+Such clause can provide for instance a recurrent unsupervised report
+generation. If unsure about the [cron syntax] used here, a freely
+available service like <https://crontab.guru/> can help you to set
+up the definition.
+
 ## Alternatives
 
 If you need to have Pandoc installed and available globally, for example because it is being used in a subprocess by a library or application, you can use one of the two following alternative actions:
 
 - [pandoc/actions/setup](https://github.com/pandoc/actions/tree/main/setup) (Linux and MacOS runners support)
 - [r-lib/setup-pandoc](https://github.com/r-lib/actions/tree/v2-branch/setup-pandoc) (Linux, MacOS and Windows runners support)
+
+[cron syntax]: https://en.wikipedia.org/wiki/Cron
