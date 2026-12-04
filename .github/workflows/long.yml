@@ -1,15 +1,36 @@
 name: Long Usage
 
-on: push
+# name:     long.yml
+# purpose:  This displays the collection of a pandoc docker image
+#           subsequent file conversion excluding LaTeX.
+#
+# notes:   In contrast to other pakage-ecosystems as defined in file
+#          `dependabot.yml` it is up to the user to define and maintain /
+#          update the line including `docker://pandoc/`.  This is
+#          because a definition of package-ecosystem `docker` seeks for
+#          _docker files_ in the repository, and not this address line.
+#
+#          For the additional information about these docker images, see
+#          https://hub.docker.com/r/pandoc/core
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:  # provide the manual trigger
 
 jobs:
   convert_via_pandoc:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     steps:
-      - run: echo "foo" > input.txt # create an example file
-      - uses: docker://pandoc/core:3.8
+      - run: echo "foo" > input.txt  # create an example file
+      - uses: docker://pandoc/core:latest
         with:
-          args: >- # allows you to break string into multiple lines
+          args: >-  # allows you to break string into multiple lines
             --standalone
             --output=index.html
             input.txt

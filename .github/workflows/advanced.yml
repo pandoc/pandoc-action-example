@@ -1,10 +1,32 @@
 name: Advanced Usage
 
-on: push
+# name:     advanced.yml
+# purpose:  This displays the collection of a pandoc docker image
+#           including LaTeX and subsequent use.
+#
+# notes:   In contrast to other pakage-ecosystems as defined in file
+#          `dependabot.yml` it is up to the user to define and maintain /
+#          update the line including `docker://pandoc/`.  This is
+#          because a definition of package-ecosystem `docker` seeks for
+#          _docker files_ in the repository, and not this address line.
+#
+#          For the additional information about these docker images, see
+#          https://hub.docker.com/r/pandoc/latex
+
+on:
+  push:
+    branches:
+      - main
+      - dev
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:  # provide the manual trigger
+
 
 jobs:
   convert_via_pandoc:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - name: create file list
@@ -15,7 +37,7 @@ jobs:
           mkdir output  # create output dir
           # this will also include README.md
           echo "files=$(printf '"%s" ' *.md)" > $GITHUB_OUTPUT
-      - uses: docker://pandoc/latex:3.5
+      - uses: docker://pandoc/latex:latest
         with:
           args: --output=output/result.pdf ${{ steps.files_list.outputs.files }}
       - uses: actions/upload-artifact@v7
