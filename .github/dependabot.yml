@@ -1,0 +1,34 @@
+version: 2
+
+# overview: https://docs.github.com/en/code-security/how-tos/secure-your-supply-chain/secure-your-dependencies/configure-version-updates
+# package-ecosystems: https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#package-ecosystem-
+
+# Note: The support for the docker ecosystem by GitHub's dependabot aims
+#       for _docker image files_ included in a repository.  It however
+#       does not monitor, nor propose to update a line like
+#       `uses: docker://pandoc/latex:3.8` to version 3.14 in a .yml file.
+
+updates:
+  # Maintain dependencies for GitHub Actions
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      actions:
+        patterns:
+          - "*"
+    cooldown:
+      default-days: 7
+
+  # Maintain git pre-commit hooks
+  - package-ecosystem: "pre-commit"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    groups:
+      pre-commit:
+        patterns:
+          - "*"
+    cooldown:
+      default-days: 7

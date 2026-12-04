@@ -1,0 +1,35 @@
+# Notes:
+#
+# - activation | deactivation: pre-commit install | uninstall
+# - use on each file: pre-commt run --all-files
+# - commit without a check: git commit -m "message" --no-verify
+#
+# An installation by `pre-commit install` creates the local folder
+# `~/.cache/pre-commit` in with the data supporting the hooks' work.
+
+repos:
+  # general purpose / (mostly) agnostic to the language of implementation:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: "v6.0.0"
+    hooks:
+      - id: check-case-conflict
+      - id: check-illegal-windows-names
+      - id: check-merge-conflict
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+      - id: trailing-whitespace
+
+  - repo: https://github.com/codespell-project/codespell
+    rev: v2.4.3
+    hooks:
+      - id: codespell
+        name: codespell (cf. configuration `[tool.codespell]`)
+
+  - repo: https://github.com/hukkin/mdformat
+    rev: 1.0.0
+    hooks:
+      - id: mdformat
+        # complementary plugins to mdformat
+        additional_dependencies:
+        - mdformat-gfm
